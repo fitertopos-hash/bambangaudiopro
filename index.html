@@ -164,6 +164,37 @@
                 </div>
             </form>
 
+            <!-- PENGATURAN LIHAT & GANTI SANDI ADMIN (KHUSUS ADMIN) -->
+            <div id="admin-change-pin-section" class="border-t border-slate-800 pt-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-key text-amber-400"></i>
+                        <h4 class="font-bold text-sm text-white">Ganti & Lihat Sandi Admin</h4>
+                    </div>
+                    <button type="button" id="btn-toggle-admin-pin-view" onclick="toggleViewAdminPin()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-[11px] font-semibold transition flex items-center gap-1.5">
+                        <i class="fas fa-eye" id="icon-toggle-admin-pin"></i>
+                        <span id="text-toggle-admin-pin">Lihat Sandi Aktif</span>
+                    </button>
+                </div>
+                <div id="admin-pin-reveal-box" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-300">Sandi Admin saat ini (khusus Admin):</span>
+                    <span id="admin-active-pin-display" class="text-xs font-mono font-extrabold text-amber-300 tracking-wider">••••••</span>
+                </div>
+                <form onsubmit="handleChangeAdminPin(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end bg-slate-950/90 p-4 rounded-2xl border border-amber-500/30">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Sandi Lama *</label>
+                        <input type="password" id="old-admin-pin" required autocomplete="off" placeholder="Sandi saat ini" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Sandi Baru (Min. 4 karakter) *</label>
+                        <input type="password" id="new-admin-pin" required minlength="4" autocomplete="off" placeholder="Masukkan sandi baru" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <button type="submit" class="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5">
+                        <i class="fas fa-shield-halved"></i> Simpan Sandi Baru
+                    </button>
+                </form>
+            </div>
+
             <!-- PENGATURAN HARGA & HARGA PROMO (ADMIN) -->
             <div class="border-t border-slate-800 pt-5 space-y-3">
                 <div class="flex items-center gap-2">
@@ -243,10 +274,11 @@
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <p class="text-xs text-slate-400">Masukkan PIN Admin untuk mengunggah, memperbarui, atau menghapus aplikasi (Default: <span class="text-amber-400 font-mono">123456</span>).</p>
+            <p class="text-xs text-slate-400">Masukkan sandi khusus Admin untuk mengunggah, memperbarui, atau menghapus aplikasi. Tamu hanya dapat mengunduh aplikasi.</p>
+            <div id="admin-login-error" class="hidden rounded-xl bg-rose-500/15 border border-rose-500/30 px-3 py-2 text-xs text-rose-300"></div>
             <form onsubmit="verifyAdminLogin(event)" class="space-y-3">
-                <input type="password" id="admin-pin-input" required placeholder="Masukkan PIN Admin..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white text-center tracking-widest focus:outline-none focus:border-amber-500">
-                <button type="submit" class="w-full py-3 rounded-xl audio-gradient text-white font-bold text-xs shadow-lg shadow-amber-500/20 hover:opacity-95 transition">
+                <input type="password" id="admin-pin-input" required autocomplete="off" placeholder="Masukkan Sandi Admin..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white text-center tracking-widest focus:outline-none focus:border-amber-500">
+                <button type="submit" id="btn-admin-login-submit" class="w-full py-3 rounded-xl audio-gradient text-white font-bold text-xs shadow-lg shadow-amber-500/20 hover:opacity-95 transition">
                     Masuk ke Panel Admin
                 </button>
             </form>
@@ -451,12 +483,15 @@
     <script>
         /**
          * ============================================================================
-         * 1. KONFIGURASI DATABASE LOKAL (IndexedDB)
+         * 1. KONFIGURASI DATABASE LOKAL (IndexedDB) & KEAMANAN SANDI ADMIN
          * ============================================================================
          */
         const DB_NAME = 'BambangAudioProDB';
         const DB_VERSION = 2;
-        const ADMIN_PIN = '123456'; // PIN Default Admin
+        const DEFAULT_ADMIN_PIN = '123456'; // Sandi awal default (bisa diganti dari Panel Admin)
+        const ADMIN_PIN_STORAGE_KEY = 'bambangaudiopro_admin_pin';
+        const MAX_LOGIN_ATTEMPTS = 5;
+        const LOCKOUT_DURATION_MS = 60 * 1000; // Jeda 60 detik jika salah 5x
         let db;
         let isAdmin = false;
         let activeMember = null;
@@ -564,7 +599,7 @@
         async function seedInitialSampleIfEmpty() {
             const existing = await getAllAppsFromDB();
             if (existing.length === 0) {
-                const sampleContent = "Ini adalah file contoh resmi dari BAMBANGAUDIOPRO.\nSilakan login sebagai Admin (PIN: 123456) untuk mengunggah file aplikasi (.apk / .zip / .exe) asli Anda.";
+                const sampleContent = "Ini adalah file contoh resmi dari BAMBANGAUDIOPRO.\nSilakan login sebagai Admin untuk mengunggah file aplikasi (.apk / .zip / .exe) asli Anda.";
                 const sampleBlob = new Blob([sampleContent], { type: 'text/plain' });
 
                 await saveAppToDB({
@@ -590,34 +625,185 @@
             if (isAdmin) {
                 document.getElementById('admin-panel').scrollIntoView({ behavior: 'smooth' });
             } else {
-                document.getElementById('admin-pin-input').value = '';
+                const inputEl = document.getElementById('admin-pin-input');
+                const errEl = document.getElementById('admin-login-error');
+                inputEl.value = '';
+                errEl.classList.add('hidden');
+                errEl.textContent = '';
                 document.getElementById('login-modal').classList.remove('hidden');
+                refreshLockoutState();
+                setTimeout(() => inputEl.focus(), 50);
             }
         }
 
         function closeLoginModal() {
             document.getElementById('login-modal').classList.add('hidden');
+            document.getElementById('admin-pin-input').value = '';
+        }
+
+        function getCurrentAdminPin() {
+            try {
+                const saved = localStorage.getItem(ADMIN_PIN_STORAGE_KEY);
+                return saved && saved.length > 0 ? saved : DEFAULT_ADMIN_PIN;
+            } catch (_) {
+                return DEFAULT_ADMIN_PIN;
+            }
+        }
+
+        function handleChangeAdminPin(e) {
+            e.preventDefault();
+            if (!isAdmin) return;
+
+            const oldPinInput = document.getElementById('old-admin-pin');
+            const newPinInput = document.getElementById('new-admin-pin');
+            const currentPin = getCurrentAdminPin();
+
+            if (oldPinInput.value !== currentPin) {
+                showToast('Sandi lama tidak sesuai!');
+                oldPinInput.focus();
+                return;
+            }
+
+            if (newPinInput.value.length < 4) {
+                showToast('Sandi baru minimal 4 karakter.');
+                newPinInput.focus();
+                return;
+            }
+
+            try {
+                localStorage.setItem(ADMIN_PIN_STORAGE_KEY, newPinInput.value);
+                oldPinInput.value = '';
+                newPinInput.value = '';
+                if (!document.getElementById('admin-pin-reveal-box').classList.contains('hidden')) {
+                    document.getElementById('admin-active-pin-display').textContent = getCurrentAdminPin();
+                }
+                showToast('Sandi Admin berhasil diganti dan disimpan!');
+            } catch (_) {
+                showToast('Gagal menyimpan sandi baru di browser.');
+            }
+        }
+
+        function getAdminLockoutData() {
+            try {
+                return JSON.parse(sessionStorage.getItem('bambangaudiopro_admin_lockout')) || { failedAttempts: 0, lockUntil: 0 };
+            } catch (_) {
+                return { failedAttempts: 0, lockUntil: 0 };
+            }
+        }
+
+        function setAdminLockoutData(data) {
+            sessionStorage.setItem('bambangaudiopro_admin_lockout', JSON.stringify(data));
+        }
+
+        function refreshLockoutState() {
+            const lockout = getAdminLockoutData();
+            const now = Date.now();
+            const errEl = document.getElementById('admin-login-error');
+            const btnSubmit = document.getElementById('btn-admin-login-submit');
+            const inputEl = document.getElementById('admin-pin-input');
+
+            if (lockout.lockUntil > now) {
+                const sisaDetik = Math.ceil((lockout.lockUntil - now) / 1000);
+                errEl.textContent = `Terlalu banyak percobaan sandi salah. Coba lagi dalam ${sisaDetik} detik.`;
+                errEl.classList.remove('hidden');
+                btnSubmit.disabled = true;
+                inputEl.disabled = true;
+                return true;
+            } else {
+                if (lockout.lockUntil > 0 && lockout.lockUntil <= now) {
+                    setAdminLockoutData({ failedAttempts: 0, lockUntil: 0 });
+                }
+                btnSubmit.disabled = false;
+                inputEl.disabled = false;
+                return false;
+            }
         }
 
         function verifyAdminLogin(e) {
             e.preventDefault();
-            const pin = document.getElementById('admin-pin-input').value;
-            if (pin === ADMIN_PIN) {
+            if (refreshLockoutState()) return;
+
+            const inputEl = document.getElementById('admin-pin-input');
+            const errEl = document.getElementById('admin-login-error');
+            const activeAdminPin = getCurrentAdminPin();
+            const enteredPin = inputEl.value;
+
+            let isMatch = enteredPin.length === activeAdminPin.length;
+            const maxLen = Math.max(enteredPin.length, activeAdminPin.length);
+            for (let i = 0; i < maxLen; i++) {
+                const a = i < enteredPin.length ? enteredPin.charCodeAt(i) : 0;
+                const b = i < activeAdminPin.length ? activeAdminPin.charCodeAt(i) : 0;
+                if (a !== b) isMatch = false;
+            }
+
+            if (isMatch) {
+                setAdminLockoutData({ failedAttempts: 0, lockUntil: 0 });
                 isAdmin = true;
+                errEl.classList.add('hidden');
                 closeLoginModal();
                 updateAccessUI();
                 renderApps();
-                showToast('Berhasil masuk sebagai Admin BAMBANGAUDIOPRO');
+                showToast('Sandi valid. Selamat datang di Panel Admin.');
             } else {
-                showToast('PIN Admin salah! (Hint: 123456)');
+                const lockout = getAdminLockoutData();
+                const nextAttempts = (lockout.failedAttempts || 0) + 1;
+                if (nextAttempts >= MAX_LOGIN_ATTEMPTS) {
+                    const lockUntil = Date.now() + LOCKOUT_DURATION_MS;
+                    setAdminLockoutData({ failedAttempts: nextAttempts, lockUntil });
+                    refreshLockoutState();
+                    showToast('Akses login Admin dikunci sementara selama 60 detik.');
+                } else {
+                    const sisa = MAX_LOGIN_ATTEMPTS - nextAttempts;
+                    setAdminLockoutData({ failedAttempts: nextAttempts, lockUntil: 0 });
+                    errEl.textContent = `Sandi Admin salah! Sisa percobaan: ${sisa}x.`;
+                    errEl.classList.remove('hidden');
+                    showToast('Sandi Admin tidak sesuai.');
+                }
+                inputEl.value = '';
+                inputEl.focus();
             }
         }
 
         function logoutAdmin() {
             isAdmin = false;
+            resetAdminPinReveal();
+            document.getElementById('admin-pin-input').value = '';
             updateAccessUI();
             renderApps();
-            showToast('Kembali ke Mode Tamu (Hanya Download)');
+            showToast('Keluar dari Admin. Sekarang Mode Tamu (Hanya Download).');
+        }
+
+        function resetAdminPinReveal() {
+            const box = document.getElementById('admin-pin-reveal-box');
+            const display = document.getElementById('admin-active-pin-display');
+            const icon = document.getElementById('icon-toggle-admin-pin');
+            const text = document.getElementById('text-toggle-admin-pin');
+            if (box) box.classList.add('hidden');
+            if (display) display.textContent = '••••••';
+            if (icon) icon.className = 'fas fa-eye';
+            if (text) text.textContent = 'Lihat Sandi Aktif';
+        }
+
+        function toggleViewAdminPin() {
+            if (!isAdmin) {
+                resetAdminPinReveal();
+                showToast('Akses ditolak: hanya Admin yang bisa melihat sandi.');
+                return;
+            }
+            const box = document.getElementById('admin-pin-reveal-box');
+            const display = document.getElementById('admin-active-pin-display');
+            const icon = document.getElementById('icon-toggle-admin-pin');
+            const text = document.getElementById('text-toggle-admin-pin');
+            const isHidden = box.classList.contains('hidden');
+
+            if (isHidden) {
+                display.textContent = getCurrentAdminPin();
+                box.classList.remove('hidden');
+                icon.className = 'fas fa-eye-slash';
+                text.textContent = 'Sembunyikan Sandi';
+            } else {
+                resetAdminPinReveal();
+            }
         }
 
         function updateAccessUI() {
@@ -638,6 +824,7 @@
                 adminPanel.classList.remove('hidden');
                 btnToggle.innerHTML = '<i class="fas fa-plus text-amber-500"></i> <span class="hidden sm:inline">Upload App</span>';
             } else {
+                resetAdminPinReveal();
                 adminPanel.classList.add('hidden');
                 btnToggle.innerHTML = '<i class="fas fa-lock text-amber-500"></i> <span class="hidden sm:inline">Admin</span>';
             }
