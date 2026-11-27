@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BAMBANGAUDIOPRO - Portal resmi unduhan aplikasi, software, dan tools audio dengan akses VIP seumur hidup.">
+    <meta name="keywords" content="BAMBANGAUDIOPRO, aplikasi audio, software audio, download aplikasi, tools audio">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="BAMBANGAUDIOPRO - Official App & Audio Software Repository">
+    <meta property="og:description" content="Portal resmi distribusi aplikasi dan tools audio BAMBANGAUDIOPRO.">
+    <meta property="og:type" content="website">
+    <title>BAMBANGAUDIOPRO - Official App & Audio Software Repository</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .audio-gradient {
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #090d16; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-white">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-40 glass-card border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl audio-gradient flex items-center justify-center text-white shadow-lg shadow-amber-500/20">
+                    <i class="fas fa-sliders text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-white">
+                        BAMBANG<span class="text-amber-500">AUDIOPRO</span>
+                    </h1>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">Portal Resmi Distribusi Aplikasi & Tools Audio</p>
+                </div>
+            </div>
+
+            <!-- Status Mode & Tombol Admin -->
+            <div class="flex items-center gap-2.5">
+                <button id="member-badge-btn" onclick="openMemberModal()" class="text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium flex items-center gap-1.5 transition">
+                    <i class="fas fa-user-lock text-amber-400"></i>
+                    <span id="member-badge-text">Tamu (Belum Bayar)</span>
+                </button>
+
+                <button id="btn-admin-toggle" onclick="handleAdminButton()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition flex items-center gap-2">
+                    <i class="fas fa-lock text-amber-500"></i>
+                    <span class="hidden sm:inline">Admin</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+        <!-- HERO BANNER -->
+        <section class="relative overflow-hidden rounded-3xl glass-card p-6 sm:p-10 border border-slate-800">
+            <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        Database Lokal Terintegrasi (IndexedDB)
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                        Unduh Aplikasi Resmi <span class="text-amber-500">BAMBANGAUDIOPRO</span>
+                    </h2>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Pusat unduhan aplikasi Android (.APK), software desktop, preset, dan utilitas audio resmi. Cukup <strong>1x Bayar / Aktivasi Akun</strong>, nama Anda otomatis tercatat di database lokal untuk akses download seumur hidup!
+                    </p>
+                </div>
+
+                <!-- Statistik Ringkas -->
+                <div class="flex gap-3 w-full md:w-auto">
+                    <div class="flex-1 md:w-28 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl text-center">
+                        <p class="text-2xl font-extrabold text-amber-500" id="stat-total-apps">0</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Aplikasi</p>
+                    </div>
+                    <div class="flex-1 md:w-28 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl text-center">
+                        <p class="text-2xl font-extrabold text-blue-400" id="stat-total-members">0</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Member VIP</p>
+                    </div>
+                    <div class="flex-1 md:w-28 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl text-center">
+                        <p class="text-2xl font-extrabold text-emerald-400" id="stat-total-downloads">0</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Unduhan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL ADMIN UPLOAD (HANYA MUNCUL JIKA ADMIN LOGIN) -->
+        <section id="admin-panel" class="hidden rounded-3xl bg-slate-900/90 border-2 border-amber-500/40 p-6 shadow-2xl space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                        <i class="fas fa-cloud-upload-alt text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-white">Panel Upload Aplikasi (Admin)</h3>
+                        <p class="text-xs text-slate-400">File aplikasi akan disimpan langsung ke dalam Database Lokal browser ini.</p>
+                    </div>
+                </div>
+                <button onclick="logoutAdmin()" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 text-xs font-semibold border border-rose-500/20 transition">
+                    <i class="fas fa-sign-out-alt mr-1"></i> Keluar Mode Admin
+                </button>
+            </div>
+
+            <form onsubmit="handleUploadApp(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nama Aplikasi / File *</label>
+                    <input type="text" id="app-name" required placeholder="Contoh: BambangAudioPro Controller v2.1" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Versi *</label>
+                        <input type="text" id="app-version" required placeholder="v1.0.0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Platform / Kategori *</label>
+                        <select id="app-category" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500">
+                            <option value="Android APK">Android (.APK)</option>
+                            <option value="Windows Software">Windows (.EXE/.ZIP)</option>
+                            <option value="Audio Preset / DSP">Audio Preset / DSP</option>
+                            <option value="Dokumen / Manual">Dokumen / Manual</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Deskripsi Singkat Aplikasi *</label>
+                    <textarea id="app-desc" rows="2" required placeholder="Jelaskan fungsi aplikasi, fitur utama, atau cara instalasi..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Pilih File Aplikasi untuk Diupload (.apk, .zip, .exe, .rar, dll) *</label>
+                    <div class="relative border-2 border-dashed border-slate-700 hover:border-amber-500 rounded-2xl p-5 text-center bg-slate-950/60 transition cursor-pointer" onclick="document.getElementById('app-file').click()">
+                        <input type="file" id="app-file" required class="hidden" onchange="updateFileLabel(this)">
+                        <i class="fas fa-file-arrow-up text-2xl text-amber-500 mb-2"></i>
+                        <p class="text-sm font-medium text-slate-200" id="file-label-name">Klik untuk memilih file dari perangkat Anda</p>
+                        <p class="text-xs text-slate-500 mt-1" id="file-label-size">Mendukung semua format file aplikasi & audio</p>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 flex justify-end gap-3 pt-2">
+                    <button type="submit" id="btn-submit-upload" class="px-6 py-3 rounded-xl audio-gradient text-white font-bold text-sm shadow-lg shadow-amber-500/20 hover:opacity-95 active:scale-95 transition flex items-center gap-2">
+                        <i class="fas fa-save"></i> Upload & Simpan ke Database Lokal
+                    </button>
+                </div>
+            </form>
+
+            <!-- PENGATURAN HARGA & HARGA PROMO (ADMIN) -->
+            <div class="border-t border-slate-800 pt-5 space-y-3">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-tags text-amber-400"></i>
+                    <h4 class="font-bold text-sm text-white">Pengaturan Harga Akses VIP & Harga Promo</h4>
+                </div>
+                <form onsubmit="savePricingSettings(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Harga Normal (Rp) *</label>
+                        <input type="number" id="admin-normal-price" required min="0" placeholder="100000" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Harga Promo / Diskon (Rp)</label>
+                        <input type="number" id="admin-promo-price" min="0" placeholder="Kosongkan jika tidak promo" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <button type="submit" class="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5">
+                        <i class="fas fa-check"></i> Simpan Harga
+                    </button>
+                </form>
+            </div>
+
+            <!-- DAFTAR MEMBER VIP TERDAFTAR DI DATABASE LOKAL (ADMIN VIEW) -->
+            <div class="border-t border-slate-800 pt-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-users-cog text-emerald-400"></i>
+                        <h4 class="font-bold text-sm text-white">Daftar Akun / Member Lunas (Database Lokal)</h4>
+                    </div>
+                    <span class="text-[11px] text-slate-400">Otomatis aktif selamanya</span>
+                </div>
+                <div id="admin-members-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-48 overflow-y-auto pr-1">
+                    <!-- Diisi JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FILTER & PENCARIAN UNTUK PENGUNJUNG -->
+        <section class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
+            <div class="relative flex-1">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+                <input type="text" id="search-input" oninput="renderApps()" placeholder="Cari aplikasi, preset audio, atau versi..." class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition">
+            </div>
+            <div class="sm:w-56">
+                <select id="filter-category" onchange="renderApps()" class="w-full px-4 py-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500 transition">
+                    <option value="ALL">Semua Kategori</option>
+                    <option value="Android APK">Android (.APK)</option>
+                    <option value="Windows Software">Windows (.EXE/.ZIP)</option>
+                    <option value="Audio Preset / DSP">Audio Preset / DSP</option>
+                    <option value="Dokumen / Manual">Dokumen / Manual</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- GRID DAFTAR APLIKASI (MODE TAMU & ADMIN) -->
+        <section id="apps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Kartu aplikasi dirender oleh JavaScript -->
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+        <p>&copy; 2026 <span class="text-slate-300 font-semibold">BAMBANGAUDIOPRO</span>. Portal Resmi Distribusi Aplikasi & Tools Audio.</p>
+    </footer>
+
+    <!-- MODAL LOGIN ADMIN -->
+    <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-white">Login Admin</h3>
+                </div>
+                <button onclick="closeLoginModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-400">Masukkan PIN Admin untuk mengunggah, memperbarui, atau menghapus aplikasi (Default: <span class="text-amber-400 font-mono">123456</span>).</p>
+            <form onsubmit="verifyAdminLogin(event)" class="space-y-3">
+                <input type="password" id="admin-pin-input" required placeholder="Masukkan PIN Admin..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white text-center tracking-widest focus:outline-none focus:border-amber-500">
+                <button type="submit" class="w-full py-3 rounded-xl audio-gradient text-white font-bold text-xs shadow-lg shadow-amber-500/20 hover:opacity-95 transition">
+                    Masuk ke Panel Admin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI HAPUS APLIKASI -->
+    <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl space-y-4">
+            <div class="w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-xl">
+                <i class="fas fa-trash-alt"></i>
+            </div>
+            <div>
+                <h3 class="font-bold text-base text-white">Hapus Aplikasi Ini?</h3>
+                <p class="text-xs text-slate-400 mt-1">File dan data aplikasi akan dihapus permanen dari database lokal.</p>
+            </div>
+            <div class="flex gap-2.5">
+                <button onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700 transition">Batal</button>
+                <button onclick="confirmDeleteApp()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-500 transition">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL UPDATE / PEMBARUAN APLIKASI (KHUSUS ADMIN) -->
+    <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-3xl p-6 shadow-2xl space-y-4 my-auto">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-white">Update / Pembaruan Aplikasi</h3>
+                        <p class="text-[11px] text-slate-400">Perbarui versi, catatan rilis, atau ganti file aplikasi baru.</p>
+                    </div>
+                </div>
+                <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleUpdateApp(event)" class="space-y-3.5">
+                <input type="hidden" id="edit-app-id">
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Aplikasi *</label>
+                    <input type="text" id="edit-app-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-blue-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Versi Terbaru *</label>
+                        <input type="text" id="edit-app-version" required placeholder="v1.1.0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Kategori *</label>
+                        <select id="edit-app-category" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-blue-500">
+                            <option value="Android APK">Android (.APK)</option>
+                            <option value="Windows Software">Windows (.EXE/.ZIP)</option>
+                            <option value="Audio Preset / DSP">Audio Preset / DSP</option>
+                            <option value="Dokumen / Manual">Dokumen / Manual</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Deskripsi / Catatan Pembaruan (Changelog) *</label>
+                    <textarea id="edit-app-desc" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-blue-500"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Ganti File Aplikasi Baru (Opsional)</label>
+                    <div class="relative border-2 border-dashed border-slate-700 hover:border-blue-500 rounded-2xl p-4 text-center bg-slate-950/60 transition cursor-pointer" onclick="document.getElementById('edit-app-file').click()">
+                        <input type="file" id="edit-app-file" class="hidden" onchange="updateEditFileLabel(this)">
+                        <i class="fas fa-file-import text-xl text-blue-400 mb-1"></i>
+                        <p class="text-xs font-medium text-slate-200" id="edit-file-label-name">Biarkan kosong jika tidak ingin mengganti file lama</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5" id="edit-file-label-size">File saat ini tetap dipertahankan</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-2.5 pt-2">
+                    <button type="button" onclick="closeEditModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700 transition">
+                        Batal
+                    </button>
+                    <button type="submit" id="btn-submit-edit" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-500/20 transition flex items-center justify-center gap-2">
+                        <i class="fas fa-check"></i> Simpan Pembaruan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-slate-800 border border-slate-700 text-white text-xs px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5">
+        <i class="fas fa-circle-info text-amber-500 text-sm"></i>
+        <span id="toast-msg">Notifikasi</span>
+    </div>
+
+    <!-- MODAL PEMBAYARAN & AKTIVASI AKUN SEUMUR HIDUP (TAMU / PENGUNJUNG) -->
+    <div id="payment-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-5 my-auto">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl audio-gradient text-white flex items-center justify-center shadow-lg">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-white">Akses VIP Seumur Hidup</h3>
+                        <p class="text-[11px] text-slate-400">Bayar 1x saja, download semua aplikasi selamanya!</p>
+                    </div>
+                </div>
+                <button onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Switch Tab: Daftar Bayar Baru vs Cek Akun Lama -->
+            <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                <button type="button" id="tab-pay-new" onclick="switchMemberTab('new')" class="py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition">
+                    Bayar & Aktivasi Baru
+                </button>
+                <button type="button" id="tab-pay-login" onclick="switchMemberTab('login')" class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+                    Sudah Pernah Bayar
+                </button>
+            </div>
+
+            <!-- FORM 1: PEMBAYARAN BARU -->
+            <form id="form-new-member" onsubmit="processMemberPayment(event)" class="space-y-3.5">
+                <div class="bg-amber-500/10 border border-amber-500/20 rounded-2xl p-3.5 flex justify-between items-center gap-3">
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <p class="text-[11px] text-amber-300 font-semibold">Biaya Aktivasi Member (1x Selamanya)</p>
+                            <span id="promo-badge" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500 text-white animate-pulse">PROMO</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Bebas unduh seluruh & update aplikasi</p>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <p id="display-original-price" class="hidden text-xs text-slate-400 line-through">Rp 100.000</p>
+                        <p id="display-final-price" class="text-lg font-extrabold text-amber-400">Rp 50.000</p>
+                    </div>
+                </div>
+
+                <!-- INFO TUJUAN PEMBAYARAN DANA -->
+                <div class="bg-sky-500/10 border border-sky-500/30 rounded-2xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                            <i class="fas fa-wallet"></i> Pembayaran Resmi Via DANA
+                        </span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold">1x Bayar Seumur Hidup</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
+                        <div>
+                            <p class="text-xs font-bold text-white">a.n. BAMBANG YUPITER</p>
+                            <p class="text-sm font-mono font-extrabold text-sky-400 tracking-wide" id="dana-number-text">081284901796</p>
+                        </div>
+                        <button type="button" onclick="copyDanaNumber()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition flex items-center gap-1.5">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Lengkap / Nama Akun *</label>
+                    <input type="text" id="pay-member-name" required placeholder="Masukkan nama Anda untuk dicatat di DB..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nomor WhatsApp / Email Akun *</label>
+                    <input type="text" id="pay-member-contact" required placeholder="Contoh: 08123456789" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Metode Pembayaran *</label>
+                    <select id="pay-method" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-500">
+                        <option value="DANA - BAMBANG YUPITER (081284901796)">DANA - BAMBANG YUPITER (081284901796)</option>
+                        <option value="QRIS / E-Wallet Lainnya">QRIS / E-Wallet Lainnya</option>
+                        <option value="Transfer Bank (BCA / BRI / Mandiri)">Transfer Bank (BCA / BRI / Mandiri)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl audio-gradient text-white font-bold text-xs shadow-lg shadow-amber-500/20 hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-2">
+                    <i class="fas fa-check-circle"></i> Konfirmasi Sudah Transfer & Aktifkan Akun
+                </button>
+            </form>
+
+            <!-- FORM 2: VERIFIKASI AKUN YANG SUDAH TERDAFTAR DI DB LOKAL -->
+            <form id="form-existing-member" onsubmit="verifyExistingMember(event)" class="hidden space-y-3.5">
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Jika nama atau akun Anda sudah pernah membayar dan tercantum di database lokal website ini, masukkan nama atau nomor WA Anda untuk membuka kunci download tanpa bayar lagi.
+                </p>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Akun atau Nomor WA Terdaftar *</label>
+                    <input type="text" id="verify-member-query" required placeholder="Ketik nama / nomor WA yang terdaftar..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2">
+                    <i class="fas fa-unlock"></i> Cek Database & Aktifkan Akun
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. KONFIGURASI DATABASE LOKAL (IndexedDB)
+         * ============================================================================
+         */
+        const DB_NAME = 'BambangAudioProDB';
+        const DB_VERSION = 2;
+        const ADMIN_PIN = '123456'; // PIN Default Admin
+        let db;
+        let isAdmin = false;
+        let activeMember = null;
+        let pendingDownloadAppId = null;
+        let pendingDeleteId = null;
+
+        function initDatabase() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+                request.onerror = () => reject('Gagal membuka database lokal');
+
+                request.onupgradeneeded = (e) => {
+                    const database = e.target.result;
+                    if (!database.objectStoreNames.contains('apps')) {
+                        database.createObjectStore('apps', { keyPath: 'id', autoIncrement: true });
+                    }
+                    if (!database.objectStoreNames.contains('members')) {
+                        database.createObjectStore('members', { keyPath: 'id', autoIncrement: true });
+                    }
+                };
+
+                request.onsuccess = (e) => {
+                    db = e.target.result;
+                    resolve(db);
+                };
+            });
+        }
+
+        function saveAppToDB(appData) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(['apps'], 'readwrite');
+                const store = tx.objectStore('apps');
+                const req = store.add(appData);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function getAllAppsFromDB() {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(['apps'], 'readonly');
+                const store = tx.objectStore('apps');
+                const req = store.getAll();
+                req.onsuccess = () => resolve(req.result.reverse());
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function updateAppInDB(appData) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(['apps'], 'readwrite');
+                const store = tx.objectStore('apps');
+                const req = store.put(appData);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function deleteAppFromDB(id) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(['apps'], 'readwrite');
+                const store = tx.objectStore('apps');
+                const req = store.delete(id);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function saveMemberToDB(memberData) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(['members'], 'readwrite');
+                const store = tx.objectStore('members');
+                const req = store.add(memberData);
+                req.onsuccess = () => resolve({ ...memberData, id: req.result });
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function getAllMembersFromDB() {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(['members'], 'readonly');
+                const store = tx.objectStore('members');
+                const req = store.getAll();
+                req.onsuccess = () => resolve(req.result.reverse());
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function deleteMemberFromDB(id) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(['members'], 'readwrite');
+                const store = tx.objectStore('members');
+                const req = store.delete(id);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        /**
+         * ============================================================================
+         * 2. DATA CONTOH AWAL
+         * ============================================================================
+         */
+        async function seedInitialSampleIfEmpty() {
+            const existing = await getAllAppsFromDB();
+            if (existing.length === 0) {
+                const sampleContent = "Ini adalah file contoh resmi dari BAMBANGAUDIOPRO.\nSilakan login sebagai Admin (PIN: 123456) untuk mengunggah file aplikasi (.apk / .zip / .exe) asli Anda.";
+                const sampleBlob = new Blob([sampleContent], { type: 'text/plain' });
+
+                await saveAppToDB({
+                    name: 'BambangAudioPro DSP Controller',
+                    version: 'v1.0.0',
+                    category: 'Android APK',
+                    description: 'Aplikasi kontrol manajemen audio & equalizer resmi dari BAMBANGAUDIOPRO untuk perangkat Android.',
+                    fileName: 'BambangAudioPro_DSP_v1.0.txt',
+                    fileSize: formatBytes(sampleBlob.size),
+                    fileBlob: sampleBlob,
+                    downloads: 12,
+                    uploadedAt: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+                });
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 3. MANAJEMEN MODE ADMIN vs MODE TAMU
+         * ============================================================================
+         */
+        function handleAdminButton() {
+            if (isAdmin) {
+                document.getElementById('admin-panel').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                document.getElementById('admin-pin-input').value = '';
+                document.getElementById('login-modal').classList.remove('hidden');
+            }
+        }
+
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+
+        function verifyAdminLogin(e) {
+            e.preventDefault();
+            const pin = document.getElementById('admin-pin-input').value;
+            if (pin === ADMIN_PIN) {
+                isAdmin = true;
+                closeLoginModal();
+                updateAccessUI();
+                renderApps();
+                showToast('Berhasil masuk sebagai Admin BAMBANGAUDIOPRO');
+            } else {
+                showToast('PIN Admin salah! (Hint: 123456)');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            updateAccessUI();
+            renderApps();
+            showToast('Kembali ke Mode Tamu (Hanya Download)');
+        }
+
+        function updateAccessUI() {
+            const adminPanel = document.getElementById('admin-panel');
+            const btnToggle = document.getElementById('btn-admin-toggle');
+            const memberBadgeBtn = document.getElementById('member-badge-btn');
+            const memberBadgeText = document.getElementById('member-badge-text');
+
+            if (activeMember) {
+                memberBadgeBtn.className = 'text-xs px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-semibold flex items-center gap-1.5 transition';
+                memberBadgeText.innerHTML = `<i class="fas fa-crown text-amber-400 mr-1"></i>${escapeHTML(activeMember.name)} (VIP Lunas)`;
+            } else {
+                memberBadgeBtn.className = 'text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium flex items-center gap-1.5 transition';
+                memberBadgeText.textContent = 'Tamu (Belum Bayar)';
+            }
+
+            if (isAdmin) {
+                adminPanel.classList.remove('hidden');
+                btnToggle.innerHTML = '<i class="fas fa-plus text-amber-500"></i> <span class="hidden sm:inline">Upload App</span>';
+            } else {
+                adminPanel.classList.add('hidden');
+                btnToggle.innerHTML = '<i class="fas fa-lock text-amber-500"></i> <span class="hidden sm:inline">Admin</span>';
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 3B. SISTEM PEMBAYARAN, HARGA PROMO & VERIFIKASI AKUN SEUMUR HIDUP
+         * ============================================================================
+         */
+        function getPricingConfig() {
+            const saved = JSON.parse(localStorage.getItem('bambangaudiopro_pricing'));
+            return saved || { normalPrice: 100000, promoPrice: 50000 };
+        }
+
+        function formatRupiah(amount) {
+            return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
+        }
+
+        function loadPricingUI() {
+            const pricing = getPricingConfig();
+            const adminNormal = document.getElementById('admin-normal-price');
+            const adminPromo = document.getElementById('admin-promo-price');
+            if (adminNormal) adminNormal.value = pricing.normalPrice;
+            if (adminPromo) adminPromo.value = pricing.promoPrice !== null && pricing.promoPrice !== '' ? pricing.promoPrice : '';
+
+            const displayOrig = document.getElementById('display-original-price');
+            const displayFinal = document.getElementById('display-final-price');
+            const promoBadge = document.getElementById('promo-badge');
+
+            const hasPromo = pricing.promoPrice !== null && pricing.promoPrice !== '' && Number(pricing.promoPrice) < Number(pricing.normalPrice);
+            if (hasPromo) {
+                displayOrig.textContent = formatRupiah(pricing.normalPrice);
+                displayOrig.classList.remove('hidden');
+                displayFinal.textContent = formatRupiah(pricing.promoPrice);
+                promoBadge.classList.remove('hidden');
+            } else {
+                displayOrig.classList.add('hidden');
+                displayFinal.textContent = formatRupiah(pricing.normalPrice);
+                promoBadge.classList.add('hidden');
+            }
+        }
+
+        function savePricingSettings(e) {
+            e.preventDefault();
+            if (!isAdmin) return;
+            const normalVal = Number(document.getElementById('admin-normal-price').value);
+            const promoRaw = document.getElementById('admin-promo-price').value.trim();
+            const promoVal = promoRaw !== '' ? Number(promoRaw) : null;
+
+            localStorage.setItem('bambangaudiopro_pricing', JSON.stringify({
+                normalPrice: normalVal,
+                promoPrice: promoVal
+            }));
+            loadPricingUI();
+            showToast('Pengaturan harga & promo berhasil diperbarui!');
+        }
+
+        function copyDanaNumber() {
+            const danaNum = '081284901796';
+            const tempInput = document.createElement('input');
+            tempInput.value = danaNum;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Nomor DANA 081284901796 (BAMBANG YUPITER) disalin!');
+        }
+
+        function openMemberModal(appIdToDownload = null) {
+            pendingDownloadAppId = appIdToDownload;
+            if (activeMember) {
+                showToast(`Akun "${activeMember.name}" sudah lunas & aktif selamanya!`);
+                return;
+            }
+            loadPricingUI();
+            switchMemberTab('new');
+            document.getElementById('payment-modal').classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.add('hidden');
+        }
+
+        function switchMemberTab(tab) {
+            const formNew = document.getElementById('form-new-member');
+            const formLogin = document.getElementById('form-existing-member');
+            const btnNew = document.getElementById('tab-pay-new');
+            const btnLogin = document.getElementById('tab-pay-login');
+
+            if (tab === 'new') {
+                formNew.classList.remove('hidden');
+                formLogin.classList.add('hidden');
+                btnNew.className = 'py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition';
+                btnLogin.className = 'py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+            } else {
+                formNew.classList.add('hidden');
+                formLogin.classList.remove('hidden');
+                btnLogin.className = 'py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition';
+                btnNew.className = 'py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+            }
+        }
+
+        async function processMemberPayment(e) {
+            e.preventDefault();
+            const name = document.getElementById('pay-member-name').value.trim();
+            const contact = document.getElementById('pay-member-contact').value.trim();
+            const method = document.getElementById('pay-method').value;
+
+            const existingMembers = await getAllMembersFromDB();
+            const alreadyRegistered = existingMembers.find(
+                m => m.name.toLowerCase() === name.toLowerCase() || m.contact.toLowerCase() === contact.toLowerCase()
+            );
+
+            if (alreadyRegistered) {
+                activeMember = alreadyRegistered;
+                localStorage.setItem('bambangaudiopro_active_member_id', alreadyRegistered.id);
+                closePaymentModal();
+                updateAccessUI();
+                await renderApps();
+                showToast(`Akun "${alreadyRegistered.name}" sudah terdaftar! Tidak perlu bayar lagi.`);
+                if (pendingDownloadAppId) executeFileDownload(pendingDownloadAppId);
+                return;
+            }
+
+            const newMember = await saveMemberToDB({
+                name: name,
+                contact: contact,
+                method: method,
+                status: 'LUNAS SEUMUR HIDUP',
+                paidAt: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+            });
+
+            activeMember = newMember;
+            localStorage.setItem('bambangaudiopro_active_member_id', newMember.id);
+            e.target.reset();
+            closePaymentModal();
+            updateAccessUI();
+            await renderApps();
+            showToast(`Pembayaran sukses! Nama "${newMember.name}" tercatat di DB selamanya.`);
+
+            if (pendingDownloadAppId) {
+                await executeFileDownload(pendingDownloadAppId);
+                pendingDownloadAppId = null;
+            }
+        }
+
+        async function verifyExistingMember(e) {
+            e.preventDefault();
+            const query = document.getElementById('verify-member-query').value.trim().toLowerCase();
+            const members = await getAllMembersFromDB();
+            const found = members.find(
+                m => m.name.toLowerCase() === query || m.contact.toLowerCase() === query
+            );
+
+            if (found) {
+                activeMember = found;
+                localStorage.setItem('bambangaudiopro_active_member_id', found.id);
+                closePaymentModal();
+                updateAccessUI();
+                await renderApps();
+                showToast(`Selamat datang kembali, ${found.name}! Akses gratis selamanya aktif.`);
+                if (pendingDownloadAppId) {
+                    await executeFileDownload(pendingDownloadAppId);
+                    pendingDownloadAppId = null;
+                }
+            } else {
+                showToast('Nama/akun tidak ditemukan di database lokal. Silakan bayar aktivasi.');
+            }
+        }
+
+        async function restoreActiveMemberSession() {
+            const savedId = localStorage.getItem('bambangaudiopro_active_member_id');
+            if (!savedId) return;
+            const members = await getAllMembersFromDB();
+            const found = members.find(m => m.id === Number(savedId));
+            if (found) {
+                activeMember = found;
+            } else {
+                localStorage.removeItem('bambangaudiopro_active_member_id');
+            }
+        }
+
+        async function removeMemberByAdmin(id) {
+            if (!isAdmin) return;
+            await deleteMemberFromDB(id);
+            if (activeMember && activeMember.id === id) {
+                activeMember = null;
+                localStorage.removeItem('bambangaudiopro_active_member_id');
+                updateAccessUI();
+            }
+            await renderApps();
+            showToast('Data member dihapus dari database lokal.');
+        }
+
+        /**
+         * ============================================================================
+         * 4. UPLOAD & DOWNLOAD FILE DARI DATABASE LOKAL
+         * ============================================================================
+         */
+        function updateFileLabel(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                document.getElementById('file-label-name').textContent = file.name;
+                document.getElementById('file-label-size').textContent = `Ukuran file: ${formatBytes(file.size)}`;
+            }
+        }
+
+        async function handleUploadApp(e) {
+            e.preventDefault();
+            if (!isAdmin) return;
+
+            const fileInput = document.getElementById('app-file');
+            if (!fileInput.files || !fileInput.files[0]) {
+                showToast('Silakan pilih file aplikasi terlebih dahulu!');
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const btnSubmit = document.getElementById('btn-submit-upload');
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan ke DB...';
+
+            try {
+                const newApp = {
+                    name: document.getElementById('app-name').value.trim(),
+                    version: document.getElementById('app-version').value.trim(),
+                    category: document.getElementById('app-category').value,
+                    description: document.getElementById('app-desc').value.trim(),
+                    fileName: file.name,
+                    fileSize: formatBytes(file.size),
+                    fileBlob: file,
+                    downloads: 0,
+                    uploadedAt: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+                };
+
+                await saveAppToDB(newApp);
+
+                e.target.reset();
+                document.getElementById('file-label-name').textContent = 'Klik untuk memilih file dari perangkat Anda';
+                document.getElementById('file-label-size').textContent = 'Mendukung semua format file aplikasi & audio';
+
+                await renderApps();
+                showToast('Aplikasi berhasil diupload ke Database Lokal!');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal menyimpan file ke database.');
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = '<i class="fas fa-save"></i> Upload & Simpan ke Database Lokal';
+            }
+        }
+
+        async function downloadApp(id) {
+            if (!isAdmin && !activeMember) {
+                openMemberModal(id);
+                showToast('Silakan bayar aktivasi 1x terlebih dahulu untuk mengunduh.');
+                return;
+            }
+            await executeFileDownload(id);
+        }
+
+        async function executeFileDownload(id) {
+            const apps = await getAllAppsFromDB();
+            const app = apps.find(item => item.id === id);
+            if (!app || !app.fileBlob) {
+                showToast('File tidak ditemukan di database.');
+                return;
+            }
+
+            const url = URL.createObjectURL(app.fileBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = app.fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+            app.downloads = (app.downloads || 0) + 1;
+            await updateAppInDB(app);
+            await renderApps();
+
+            showToast(`Mengunduh ${app.fileName}...`);
+        }
+
+        function promptDeleteApp(id) {
+            if (!isAdmin) return;
+            pendingDeleteId = id;
+            document.getElementById('delete-modal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteId = null;
+            document.getElementById('delete-modal').classList.add('hidden');
+        }
+
+        async function confirmDeleteApp() {
+            if (pendingDeleteId !== null && isAdmin) {
+                await deleteAppFromDB(pendingDeleteId);
+                closeDeleteModal();
+                await renderApps();
+                showToast('Aplikasi dihapus dari database.');
+            }
+        }
+
+        async function openEditModal(id) {
+            if (!isAdmin) return;
+            const apps = await getAllAppsFromDB();
+            const app = apps.find(item => item.id === id);
+            if (!app) return;
+
+            document.getElementById('edit-app-id').value = app.id;
+            document.getElementById('edit-app-name').value = app.name;
+            document.getElementById('edit-app-version').value = app.version;
+            document.getElementById('edit-app-category').value = app.category;
+            document.getElementById('edit-app-desc').value = app.description;
+
+            document.getElementById('edit-app-file').value = '';
+            document.getElementById('edit-file-label-name').textContent = `File saat ini: ${app.fileName}`;
+            document.getElementById('edit-file-label-size').textContent = `Ukuran: ${app.fileSize} (Klik jika ingin upload file versi baru)`;
+
+            document.getElementById('edit-modal').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-modal').classList.add('hidden');
+        }
+
+        function updateEditFileLabel(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                document.getElementById('edit-file-label-name').textContent = `File baru: ${file.name}`;
+                document.getElementById('edit-file-label-size').textContent = `Ukuran baru: ${formatBytes(file.size)}`;
+            }
+        }
+
+        async function handleUpdateApp(e) {
+            e.preventDefault();
+            if (!isAdmin) return;
+
+            const id = Number(document.getElementById('edit-app-id').value);
+            const apps = await getAllAppsFromDB();
+            const existingApp = apps.find(item => item.id === id);
+            if (!existingApp) {
+                showToast('Data aplikasi tidak ditemukan.');
+                return;
+            }
+
+            const btnSubmit = document.getElementById('btn-submit-edit');
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memperbarui...';
+
+            try {
+                const newFileInput = document.getElementById('edit-app-file');
+                const hasNewFile = newFileInput.files && newFileInput.files[0];
+
+                existingApp.name = document.getElementById('edit-app-name').value.trim();
+                existingApp.version = document.getElementById('edit-app-version').value.trim();
+                existingApp.category = document.getElementById('edit-app-category').value;
+                existingApp.description = document.getElementById('edit-app-desc').value.trim();
+                existingApp.updatedAt = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+                if (hasNewFile) {
+                    const newFile = newFileInput.files[0];
+                    existingApp.fileName = newFile.name;
+                    existingApp.fileSize = formatBytes(newFile.size);
+                    existingApp.fileBlob = newFile;
+                }
+
+                await updateAppInDB(existingApp);
+                closeEditModal();
+                await renderApps();
+                showToast(`Aplikasi "${existingApp.name}" berhasil diperbarui!`);
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal memperbarui aplikasi.');
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = '<i class="fas fa-check"></i> Simpan Pembaruan';
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 5. RENDER DAFTAR APLIKASI & UTILITAS
+         * ============================================================================
+         */
+        async function renderApps() {
+            const allApps = await getAllAppsFromDB();
+            const allMembers = await getAllMembersFromDB();
+            const keyword = document.getElementById('search-input').value.toLowerCase();
+            const categoryFilter = document.getElementById('filter-category').value;
+
+            document.getElementById('stat-total-apps').textContent = allApps.length;
+            document.getElementById('stat-total-members').textContent = allMembers.length;
+            const totalDownloads = allApps.reduce((sum, item) => sum + (item.downloads || 0), 0);
+            document.getElementById('stat-total-downloads').textContent = totalDownloads;
+
+            const membersContainer = document.getElementById('admin-members-list');
+            if (membersContainer) {
+                if (allMembers.length === 0) {
+                    membersContainer.innerHTML = `<p class="text-xs text-slate-500 col-span-full">Belum ada pengunjung yang membayar/terdaftar.</p>`;
+                } else {
+                    membersContainer.innerHTML = allMembers.map(m => `
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-white truncate"><i class="fas fa-check-circle text-emerald-400 mr-1"></i>${escapeHTML(m.name)}</p>
+                                <p class="text-[10px] text-slate-400 truncate">${escapeHTML(m.contact)} • ${m.paidAt}</p>
+                            </div>
+                            <button onclick="removeMemberByAdmin(${m.id})" title="Hapus Member" class="text-slate-500 hover:text-rose-400 text-xs px-1.5">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const filtered = allApps.filter(app => {
+                const matchKeyword = app.name.toLowerCase().includes(keyword) ||
+                                     app.description.toLowerCase().includes(keyword) ||
+                                     app.fileName.toLowerCase().includes(keyword);
+                const matchCategory = categoryFilter === 'ALL' || app.category === categoryFilter;
+                return matchKeyword && matchCategory;
+            });
+
+            const grid = document.getElementById('apps-grid');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-3xl p-12 text-center border border-dashed border-slate-700">
+                        <i class="fas fa-box-open text-4xl text-slate-600 mb-3"></i>
+                        <h4 class="font-bold text-slate-300">Belum Ada Aplikasi Ditemukan</h4>
+                        <p class="text-xs text-slate-500 mt-1">Tidak ada aplikasi yang sesuai dengan pencarian atau belum diunggah oleh Admin.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(app => {
+                const iconClass = getCategoryIcon(app.category);
+                return `
+                <div class="glass-card rounded-3xl p-5 flex flex-col justify-between hover:border-amber-500/40 transition group">
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-3">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-500 text-xl flex-shrink-0 group-hover:scale-105 transition">
+                                <i class="${iconClass}"></i>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                ${app.updatedAt ? `
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                                        UPDATED
+                                    </span>
+                                ` : ''}
+                                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                                    ${app.version}
+                                </span>
+                                ${isAdmin ? `
+                                    <button onclick="openEditModal(${app.id})" title="Update / Edit Aplikasi" class="w-7 h-7 rounded-full bg-blue-500/15 text-blue-400 hover:bg-blue-600 hover:text-white flex items-center justify-center transition">
+                                        <i class="fas fa-pen text-xs"></i>
+                                    </button>
+                                    <button onclick="promptDeleteApp(${app.id})" title="Hapus Aplikasi" class="w-7 h-7 rounded-full bg-rose-500/10 text-rose-400 hover:bg-rose-600 hover:text-white flex items-center justify-center transition">
+                                        <i class="fas fa-trash text-xs"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <span class="text-[11px] font-semibold text-amber-400 uppercase tracking-wider">${app.category}</span>
+                        <h3 class="font-bold text-base text-white mt-0.5 line-clamp-1">${escapeHTML(app.name)}</h3>
+                        <p class="text-xs text-slate-400 mt-2 line-clamp-2 leading-relaxed">${escapeHTML(app.description)}</p>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 space-y-3">
+                        <div class="flex justify-between items-center text-[11px] text-slate-400">
+                            <span class="truncate max-w-[160px]" title="${escapeHTML(app.fileName)}">
+                                <i class="fas fa-file text-slate-500 mr-1"></i> ${escapeHTML(app.fileName)}
+                            </span>
+                            <span class="font-semibold text-slate-300">${app.fileSize}</span>
+                        </div>
+
+                        <div class="flex items-center justify-between text-[11px] text-slate-500">
+                            <span><i class="fas fa-calendar-alt mr-1"></i> ${app.updatedAt ? `Update: ${app.updatedAt}` : app.uploadedAt}</span>
+                            <span><i class="fas fa-download mr-1 text-emerald-500"></i> ${app.downloads || 0}x diunduh</span>
+                        </div>
+
+                        ${(isAdmin || activeMember) ? `
+                            <button onclick="downloadApp(${app.id})" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-500/15 active:scale-95 transition flex items-center justify-center gap-2">
+                                <i class="fas fa-download"></i> Download Gratis (Akun Terdaftar)
+                            </button>
+                        ` : `
+                            <button onclick="downloadApp(${app.id})" class="w-full py-2.5 px-4 rounded-xl audio-gradient text-white font-bold text-xs shadow-lg shadow-amber-500/15 hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-2">
+                                <i class="fas fa-lock"></i> Bayar 1x untuk Download Selamanya
+                            </button>
+                        `}
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function getCategoryIcon(category) {
+            if (category.includes('Android')) return 'fab fa-android';
+            if (category.includes('Windows')) return 'fab fa-windows';
+            if (category.includes('Audio')) return 'fas fa-wave-square';
+            return 'fas fa-file-zipper';
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            await initDatabase();
+            await seedInitialSampleIfEmpty();
+            await restoreActiveMemberSession();
+            loadPricingUI();
+            updateAccessUI();
+            await renderApps();
+        });
+    </script>
+</body>
+</html>
